@@ -4,9 +4,14 @@
 
 ## Schema
 
-SchemaPlus extends Schema ,
+`SchemaPlus extends Schema`
 
 CalciteSchema
 
-SchemaPlusImpl implements SchemaPlus
+`SchemaPlusImpl implements SchemaPlus`
+
+
+## CalciteCatalogReader
+
+`CalciteCatalogReader implements Prepare.CatalogReader,SqlOperatorTable`
 
