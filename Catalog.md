@@ -15,3 +15,8 @@ CalciteSchema
 
 `CalciteCatalogReader implements Prepare.CatalogReader,SqlOperatorTable`
 
+
+## SqlOperatorTable
+
+实现类有： ChainedSqlOperatorTable 、CalciteCatalogReader、 ChainedSqlOperatorTable 等等
+
