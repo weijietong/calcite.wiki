@@ -1,1 +1,1 @@
-TODO
+Convention 是一个特殊的`RelTrait`, 用户通过`Convention.Impl`,来实现定义一个Convention的`RelTrait`,这里定义的不同的Convention有不同的名字，但都有一个相同的`RelTraitDef`实例`ConventionTraitDef.INSTANCE`
