@@ -1,0 +1,1 @@
+`RexBuilder` 主要是用于构建构建各种`RexNode`表达式，表达式是有类型的，它需要`RelDataTypeFactory`来表达表达式的类型
