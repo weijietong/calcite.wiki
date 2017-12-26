@@ -49,4 +49,21 @@
     }
   }
 ```
-
+##  private RelSubset registerImpl(RelNode rel,      RelSet set)
+```
+ /**
+   * Registers a new expression <code>exp</code> and queues up rule matches.
+   * If <code>set</code> is not null, makes the expression part of that
+   * equivalence set. If an identical expression is already registered, we
+   * don't need to register this one and nor should we queue up rule matches.
+   *
+   * @param rel relational expression to register. Must be either a
+   *         {@link RelSubset}, or an unregistered {@link RelNode}
+   * @param set set that rel belongs to, or <code>null</code>
+   * @return the equivalence-set
+   */
+  private RelSubset registerImpl(
+      RelNode rel,
+      RelSet set)
+```
+注册一个`RelNode`到`VolcanoPlanner`的真正实现，参数set 为这个`RelNode`归属的RelSet，如果set为null，则为这个RelNode创建对应的`RelSubSet`及对应的`RelSet`
