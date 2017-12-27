@@ -23,6 +23,9 @@
     assignSolveOrder();
   }
 ```
+其中`flattenOperands(operand)`方法会将该rule中operand 中指明的首先匹配的`RelOptRuleOperand`与其children `RelOptRuleOperand`打平，并填充`RelOptRuleOperand`之间的父子关系(parent属性)与其归属的当前`RelOptRule`（rule属性）,其所在的层从0开始的位置（ordinalInParent属性）及其所有层中的顺序位置（ordinalInRule属性），这些填充的属性见`RelOptRuleOperand`
+
+
 关键的组成是`RelOptRuleOperand` 其私有构造函数如下：
 ```
   /** Private constructor.
