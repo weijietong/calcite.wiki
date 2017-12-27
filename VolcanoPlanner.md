@@ -81,6 +81,10 @@
 ```
 注册一个`RelNode`到`VolcanoPlanner`的真正实现，参数set 为这个`RelNode`归属的RelSet，如果set为null，则为这个RelNode创建对应的`RelSubSet`及对应的`RelSet`
 
+##  public RelNode changeTraits(final RelNode rel, RelTraitSet toTraits)
+完成对于一个RelNode到目标属性集合`RelTraitSet`的转换
+
+
 ## fireRules(RelNode rel,  boolean deferred)
 
 
