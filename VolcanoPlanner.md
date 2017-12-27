@@ -85,6 +85,23 @@
 ```
 注册一个`RelNode`到`VolcanoPlanner`的真正实现，参数set 为这个`RelNode`归属的RelSet，如果set为null，则为这个RelNode创建对应的`RelSubSet`及对应的`RelSet`
 
+## RelSubSet registerImpl(RelNode rel,RelSet set)
+```
+    // Now is a good time to ensure that the relational expression
+    // implements the interface required by its calling convention.
+    final RelTraitSet traits = rel.getTraitSet();
+    final Convention convention = traits.getTrait(ConventionTraitDef.INSTANCE);
+    assert convention != null;
+    if (!convention.getInterface().isInstance(rel)
+        && !(rel instanceof Converter)) {
+      throw new AssertionError("Relational expression " + rel
+          + " has calling-convention " + convention
+          + " but does not implement the required interface '"
+          + convention.getInterface() + "' of that convention");
+    }
+```
+从这段代码，我们可以知道，每个`RelNode`的`RelTraitSet`也就是`RelTrait`的集合中，都是要有`Convention`这个特殊的`RelTrait`的实现的，用户可以定义一个缺省的`Convention NONE = new Impl("NONE", RelNode.class);` NONE convention到自己的RelTraitSet中，表示不需要进行转换操作
+
 ##  public RelNode changeTraits(final RelNode rel, RelTraitSet toTraits)
 完成对于一个RelNode到目标属性集合`RelTraitSet`的转换
 
