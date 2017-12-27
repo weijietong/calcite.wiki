@@ -54,6 +54,9 @@ RelNode描述符，通常如下：rel#0:NoneLeafRel.NONE(label=a) ,代码如下�
 
 ## 重要属性
 *  `final List<RelSubset> subsets = new ArrayList<>();` 此set中包含的有着不同`RelTraitSet`的subset集合
+*   RelNode rel;
+最近add进来的`RelNode`的引用
+
 
 ## 重要方法
 
@@ -114,6 +117,6 @@ trait的比较是对象引用的比较，判断是不是同一个对象，TraitD
     }
   }
 ```
-
+##
 
 
