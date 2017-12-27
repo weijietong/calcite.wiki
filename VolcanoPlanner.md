@@ -11,7 +11,7 @@
 * protected final Set<RelOptRule> ruleSet = new HashSet<>(); 当前注册到planner的所有`RelOptRule`
 * private final SetMultimap<String, Class> ruleNames = LinkedHashMultimap.create(); `RelOptRule.toString` 得到的ruleName 到`RelOptRule.getClass`的映射，rule的名字要全局唯一对于一个rule的class，这个性质在父类`AbstractRelOptPlanner`中也得到了强调，其属性为`private final Map<String, RelOptRule> mapDescToRule = new HashMap<>();`
 
-* 
+* `  private final Multimap<Class<? extends RelNode>, RelOptRuleOperand>  classOperands = LinkedListMultimap.create();` 这个属性极为重要，它记录了一个`RelNode`和符合`RelOptRuleOperand`中指明的需要匹配的`RelNode`的class的`RelOptRuleOperand`的映射关系，这是一个一对多的映射，这个属性是方法`fireRules()`的根基
 
 ----
 关键方法
