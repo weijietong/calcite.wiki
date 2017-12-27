@@ -36,7 +36,8 @@ RelNode描述符，通常如下：rel#0:NoneLeafRel.NONE(label=a) ,代码如下�
 对于`RelNode`的computeDigest() 的构成：`RelNode`的class name + RelTrait的toString名+用户继承扩展RelNode时自定义的属性名，属性值的kv对
 
 对于`RelSubSet`的computeDigest()
-``  
+
+``` 
 @Override protected String computeDigest() {
     StringBuilder digest = new StringBuilder("Subset#");
     digest.append(set.id);
@@ -44,8 +45,7 @@ RelNode描述符，通常如下：rel#0:NoneLeafRel.NONE(label=a) ,代码如下�
       digest.append('.').append(trait);
     }
     return digest.toString();
-  }`
-
+  }
 ```
 ----
 ----
