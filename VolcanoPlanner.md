@@ -16,6 +16,9 @@
 * `  private final Multimap<Class<? extends RelNode>, RelOptRuleOperand>  classOperands = LinkedListMultimap.create();` 这个属性极为重要，它记录了一个`RelNode`和符合`RelOptRuleOperand`中指明的需要匹配的 **首**`RelNode`的class的`RelOptRuleOperand`的映射关系，这是一个一对多的映射，这个属性是方法`fireRules()`的根基；它表明了一个`RelNode`可能满足的`Rule`的集合，这个集合的构成，在添加rule （addRule）与增加新的`RelNode`时(registerImpl)都会增加这个对应关系
 
 * `  private final IdentityHashMap<RelNode, RelSubset> mapRel2Subset = new IdentityHashMap<>();` 这也是一个重要属性，描述了每个`RelNode`对象一一对应的`RelSubSet`对象，
+* ` private final Deque<VolcanoRuleCall> ruleCallStack = new ArrayDeque<>();` 
+
+* ` final Map<RelNode, Provenance> provenanceMap = new HashMap<>();` 记录了一个RelNode的产生来源，如果是`Rule`触发产生的则标记其为`RuleProvenance`,如果不知道出处，则标记为`Rovenance.EMPTY` 也就是`UnknownProvenance`
 
 ----
 关键方法
@@ -100,7 +103,8 @@
           + convention.getInterface() + "' of that convention");
     }
 ```
-从这段代码，我们可以知道，每个`RelNode`的`RelTraitSet`也就是`RelTrait`的集合中，都是要有`Convention`这个特殊的`RelTrait`的实现的，用户可以定义一个缺省的`Convention NONE = new Impl("NONE", RelNode.class);` NONE convention到自己的RelTraitSet中，表示不需要进行转换操作
+从这段代码，我们可以知道，每个`RelNode`的`RelTraitSet`也就是`RelTrait`的集合中，都是要有`Convention`这个特殊的`RelTrait`的实现的，用户可以定义一个缺省的`Convention NONE = new Impl("NONE", RelNode.class);` NONE convention到自己的RelTraitSet中，表示不需要进行转换操作； 
+
 
 ##  public RelNode changeTraits(final RelNode rel, RelTraitSet toTraits)
 完成对于一个RelNode到目标属性集合`RelTraitSet`的转换
