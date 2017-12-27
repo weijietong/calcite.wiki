@@ -22,6 +22,9 @@
 
 * `  private final Map<Pair<String, RelDataType>, RelNode> mapDigestToRel = new HashMap<>();` RelNode的digest和它的类型`RelDataType`唯一的标记一个`RelNode`
 
+* `  protected RelSubset root;` 根节点的subset
+
+
 ----
 关键方法
 ----
