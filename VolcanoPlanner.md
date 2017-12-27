@@ -1,8 +1,21 @@
-## 属性
+## 关键属性
+---
+父类的`AbstractRelOptPlanner`：
+*   private final Set<Class<? extends RelNode>> classes = new HashSet<>(); 所有的注册到planner的`RelNode`的定义的Class.
+
+---
+自己定义的
+
 * private final IdentityHashMap<RelNode, RelSubset> mapRel2Subset = new IdentityHashMap<>(); `RelNode` 到归属的`RelSubSet`的对应关系
+* private final List<RelTraitDef> traitDefs = new ArrayList<>(); 当前注册到planner的`RelTraitDef`
+* protected final Set<RelOptRule> ruleSet = new HashSet<>(); 当前注册到planner的所有`RelOptRule`
+* private final SetMultimap<String, Class> ruleNames = LinkedHashMultimap.create(); `RelOptRule.toString` 得到的ruleName 到`RelOptRule.getClass`的映射，rule的名字要全局唯一对于一个rule的class，这个性质在父类`AbstractRelOptPlanner`中也得到了强调，其属性为`private final Map<String, RelOptRule> mapDescToRule = new HashMap<>();`
+
 * 
 
-
+----
+关键方法
+----
 ## RelSubset register(RelNode rel,   RelNode equivRel) 
 ```
   public RelSubset register(
