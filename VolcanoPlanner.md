@@ -141,3 +141,44 @@
 该方法累加计算该rel和它的子节点的rel的cost的累加和，关键是`RelMetadataQuery`的 `public RelOptCost getNonCumulativeCost(RelNode rel) `方法，依据元数据提供了每个`RelNode`的cost
 
 
+## RelSubset addRelToSet(RelNode rel, RelSet set)
+ 该方法即时将RelNode加入到set中，也是将该rel加入到对应的subset中，subset中加入了新的rel后，意味着等价set中有了新的等价rel，这时候需要重新评估改subset中的最小cost的RelNode，即调用`SubSet`的
+`propagateCostImprovements(VolcanoPlanner planner, RelMetadataQuery mq, RelNode rel, Set<RelSubset> activeSet)` 方法，这里是最关键的实现，一个新的等价rel的引入，改变的不仅仅是它所属的subset中的最小cost，还会级联影响该subset的parent节点的cost变化，所以这时候还需要触发把subset的父节点的subset的cost也触发重算一次，这会是级联反应，一直到最顶端的节点的subset,都重算一次，算的方式和上面一样；RelSubSet中的关键代码如下：
+```
+  void propagateCostImprovements0(VolcanoPlanner planner, RelMetadataQuery mq,
+      RelNode rel, Set<RelSubset> activeSet) {
+    ++timestamp;
+
+    if (!activeSet.add(this)) {
+      // This subset is already in the chain being propagated to. This
+      // means that the graph is cyclic, and therefore the cost of this
+      // relational expression - not this subset - must be infinite.
+      LOGGER.trace("cyclic: {}", this);
+      return;
+    }
+    try {
+      final RelOptCost cost = planner.getCost(rel, mq);
+      if (cost.isLt(bestCost)) {
+        LOGGER.trace("Subset cost improved: subset [{}] cost was {} now {}", this, bestCost, cost);
+
+        bestCost = cost;
+        best = rel;
+
+        // Lower cost means lower importance. Other nodes will change
+        // too, but we'll get to them later.
+        planner.ruleQueue.recompute(this);
+        for (RelNode parent : getParents()) {
+          final RelSubset parentSubset = planner.getSubset(parent);
+          parentSubset.propagateCostImprovements(planner, mq, parent,
+              activeSet);
+        }
+        planner.checkForSatisfiedConverters(set, rel);
+      }
+    } finally {
+      activeSet.remove(this);
+    }
+  }
+```
+
+
+
