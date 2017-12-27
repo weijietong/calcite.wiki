@@ -1,4 +1,6 @@
 ## 关键属性
+在阅读代码时要注意区分代码里指定的匹配是`Class`还是具体的对象比如`RelNode`，两者含义是不一样的，同一个`RelNode.class`可以有多个不同的`RelNode`实例对象，`VolcanoPlanner`是严格区分对待这些`RelNode`对象实例的
+
 ---
 父类的`AbstractRelOptPlanner`：
 *   private final Set<Class<? extends RelNode>> classes = new HashSet<>(); 所有的注册到planner的`RelNode`的定义的Class.
@@ -12,6 +14,8 @@
 * private final SetMultimap<String, Class> ruleNames = LinkedHashMultimap.create(); `RelOptRule.toString` 得到的ruleName 到`RelOptRule.getClass`的映射，rule的名字要全局唯一对于一个rule的class，这个性质在父类`AbstractRelOptPlanner`中也得到了强调，其属性为`private final Map<String, RelOptRule> mapDescToRule = new HashMap<>();`
 
 * `  private final Multimap<Class<? extends RelNode>, RelOptRuleOperand>  classOperands = LinkedListMultimap.create();` 这个属性极为重要，它记录了一个`RelNode`和符合`RelOptRuleOperand`中指明的需要匹配的 **首**`RelNode`的class的`RelOptRuleOperand`的映射关系，这是一个一对多的映射，这个属性是方法`fireRules()`的根基；它表明了一个`RelNode`可能满足的`Rule`的集合，这个集合的构成，在添加rule （addRule）与增加新的`RelNode`时(registerImpl)都会增加这个对应关系
+
+* `  private final IdentityHashMap<RelNode, RelSubset> mapRel2Subset = new IdentityHashMap<>();` 这也是一个重要属性，描述了每个`RelNode`对象一一对应的`RelSubSet`对象，
 
 ----
 关键方法
