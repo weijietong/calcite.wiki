@@ -47,5 +47,53 @@ RelNode描述符，通常如下：rel#0:NoneLeafRel.NONE(label=a) ,代码如下�
   }`
 
 ```
+----
+----
+
+# RelSet
+
+## 重要属性
+*  `final List<RelSubset> subsets = new ArrayList<>();` 此set中包含的有着不同`RelTraitSet`的subset集合
+*
+
+---
+---
+
+# RelSubSet
+表示具有相同`RelTraitSet`的一组等值`RelNode`的结合，为了节省空间，这里不直接再持有一份`RelNode`集合，而是间接通过`RelSet`来持有
+
+重要方法
+---
+## 构造函数
+初始化的时候就会调用`computeBestCost`
+
+## computeBestCost(RelOptPlanner planner)
+```
+  /**
+   * Computes the best {@link RelNode} in this subset.
+   *
+   * <p>Only necessary when a subset is created in a set that has subsets that
+   * subsume it. Rationale:</p>
+   *
+   * <ol>
+   * <li>If the are no subsuming subsets, the subset is initially empty.</li>
+   * <li>After creation, {@code best} and {@code bestCost} are maintained
+   *    incrementally by {@link #propagateCostImprovements0} and
+   *    {@link RelSet#mergeWith(VolcanoPlanner, RelSet)}.</li>
+   * </ol>
+   */
+  private void computeBestCost(RelOptPlanner planner) {
+    bestCost = planner.getCostFactory().makeInfiniteCost();
+    final RelMetadataQuery mq = getCluster().getMetadataQuery();
+    for (RelNode rel : getRels()) {
+      final RelOptCost cost = planner.getCost(rel, mq);
+      if (cost.isLt(bestCost)) {
+        bestCost = cost;
+        best = rel;
+      }
+    }
+  }
+```
+
 
 
