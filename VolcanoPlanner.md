@@ -80,3 +80,8 @@
       RelSet set)
 ```
 注册一个`RelNode`到`VolcanoPlanner`的真正实现，参数set 为这个`RelNode`归属的RelSet，如果set为null，则为这个RelNode创建对应的`RelSubSet`及对应的`RelSet`
+
+## fireRules(RelNode rel,  boolean deferred)
+
+
+
