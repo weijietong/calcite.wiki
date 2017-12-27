@@ -115,4 +115,29 @@
 ## fireRules(RelNode rel,  boolean deferred)
 
 
+## RelOptCost getCost(RelNode rel, RelMetadataQuery mq)
+
+```
+  public RelOptCost getCost(RelNode rel, RelMetadataQuery mq) {
+    assert rel != null : "pre-condition: rel != null";
+    if (rel instanceof RelSubset) {
+      return ((RelSubset) rel).bestCost;
+    }
+    if (rel.getTraitSet().getTrait(ConventionTraitDef.INSTANCE)
+        == Convention.NONE) {
+      return costFactory.makeInfiniteCost();
+    }
+    RelOptCost cost = mq.getNonCumulativeCost(rel);
+    if (!zeroCost.isLt(cost)) {
+      // cost must be positive, so nudge it
+      cost = costFactory.makeTinyCost();
+    }
+    for (RelNode input : rel.getInputs()) {
+      cost = cost.plus(getCost(input, mq));
+    }
+    return cost;
+  }
+```
+该方法累加计算该rel和它的子节点的rel的cost的累加和，关键是`RelMetadataQuery`的 `public RelOptCost getNonCumulativeCost(RelNode rel) `方法，依据元数据提供了每个`RelNode`的cost
+
 
