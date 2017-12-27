@@ -13,7 +13,7 @@
 * protected final Set<RelOptRule> ruleSet = new HashSet<>(); 当前注册到planner的所有`RelOptRule`
 * private final SetMultimap<String, Class> ruleNames = LinkedHashMultimap.create(); `RelOptRule.toString` 得到的ruleName 到`RelOptRule.getClass`的映射，rule的名字要全局唯一对于一个rule的class，这个性质在父类`AbstractRelOptPlanner`中也得到了强调，其属性为`private final Map<String, RelOptRule> mapDescToRule = new HashMap<>();`
 
-* `  private final Multimap<Class<? extends RelNode>, RelOptRuleOperand>  classOperands = LinkedListMultimap.create();` 这个属性极为重要，它记录了一个`RelNode`和符合`RelOptRuleOperand`中指明的需要匹配的 **首**`RelNode`的class的`RelOptRuleOperand`的映射关系，这是一个一对多的映射，这个属性是方法`fireRules()`的根基；它表明了一个`RelNode`可能满足的`Rule`的集合，这个集合的构成，在添加rule （addRule）与增加新的`RelNode`时(registerImpl)都会增加这个对应关系
+* `private final Multimap<Class<? extends RelNode>, RelOptRuleOperand>  classOperands = LinkedListMultimap.create();` 这个属性极为重要，它记录了一个`RelNode`和符合`RelOptRuleOperand`中指明的需要匹配的 **首**`RelNode`的class的`RelOptRuleOperand`的映射关系，这是一个一对多的映射，这个属性是方法`fireRules()`的根基；它表明了一个`RelNode`可能满足的`Rule`的集合，这个集合的构成，在添加rule （addRule）与增加新的`RelNode`时(registerImpl)都会增加这个对应关系; 另外这里的key是class，而不是class对应的对象，是为了减少这个map的大小，真正需要使用的时候，只要拿RelNode的class来获取operand即可
 
 * `  private final IdentityHashMap<RelNode, RelSubset> mapRel2Subset = new IdentityHashMap<>();` 这也是一个重要属性，描述了每个`RelNode`对象一一对应的`RelSubSet`对象，
 * ` private final Deque<VolcanoRuleCall> ruleCallStack = new ArrayDeque<>();` 
