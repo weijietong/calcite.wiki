@@ -20,6 +20,8 @@
 
 * ` final Map<RelNode, Provenance> provenanceMap = new HashMap<>();` 记录了一个RelNode的产生来源，如果是`Rule`触发产生的则标记其为`RuleProvenance`,如果不知道出处，则标记为`Rovenance.EMPTY` 也就是`UnknownProvenance`
 
+* `  private final Map<Pair<String, RelDataType>, RelNode> mapDigestToRel = new HashMap<>();` RelNode的digest和它的类型`RelDataType`唯一的标记一个`RelNode`
+
 ----
 关键方法
 ----
