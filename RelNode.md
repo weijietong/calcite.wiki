@@ -54,13 +54,33 @@ RelNode描述符，通常如下：rel#0:NoneLeafRel.NONE(label=a) ,代码如下�
 
 ## 重要属性
 *  `final List<RelSubset> subsets = new ArrayList<>();` 此set中包含的有着不同`RelTraitSet`的subset集合
-*
+
+## 重要方法
+
+* RelSubset getOrCreateSubset( RelOptCluster cluster,      RelTraitSet traits)
+
+构建或返回一个RelSubSet ,构造一个新的`RelSubSet`的时候，会对新加入的`RelSubtSet`借助下面的方法，尝试包装成`AbstractConverter`（一个特殊的RelNode,实现Converter接口），并注册到planner中
+
+*   private void addAbstractConverters(VolcanoPlanner planner, RelOptCluster cluster, RelSubset subset, boolean subsetToOthers)
+
+RelSubSet的`getConvention`获得的Convention的`boolean useAbstractConvertersForConversion()`方法的具体实现决定是否使用`AbstractConverter`来实现conversion;如果允许且一个subset和其他的subset的不同的trait有相同的`TraitDef`则添加`AbstractConverter`，
+
+trait的比较是对象引用的比较，判断是不是同一个对象，TraitDef的比较也是对象引用的比较，用于比较是不是同一个traitDef
+
+
+
 
 ---
 ---
 
 # RelSubSet
 表示具有相同`RelTraitSet`的一组等值`RelNode`的结合，为了节省空间，这里不直接再持有一份`RelNode`集合，而是间接通过`RelSet`来持有
+
+## 重要属性
+
+* `RelOptCost bestCost;` 最优的最小的cost
+*  `RelNode best;`  最优cost对应的node
+
 
 重要方法
 ---
