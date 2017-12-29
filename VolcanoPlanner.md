@@ -117,6 +117,33 @@
 
 ## fireRules(RelNode rel,  boolean deferred)
 
+```
+  /**
+   * Fires all rules matched by a relational expression.
+   *
+   * @param rel      Relational expression which has just been created (or maybe
+   *                 from the queue)
+   * @param deferred If true, each time a rule matches, just add an entry to
+   *                 the queue.
+   */
+  void fireRules(
+      RelNode rel,
+      boolean deferred) {
+    for (RelOptRuleOperand operand : classOperands.get(rel.getClass())) {
+      if (operand.matches(rel)) {
+        final VolcanoRuleCall ruleCall;
+        if (deferred) {
+          ruleCall = new DeferringRuleCall(this, operand);
+        } else {
+          ruleCall = new VolcanoRuleCall(this, operand);
+        }
+        ruleCall.match(rel);
+      }
+    }
+  }
+```
+ 从实现上可以看到，通过注册rule时构建的`classOperands`获得该rel对应的class的operand,然后初步验证`operand.matches(rel)`该rel是否符合该算子的要求，
+
 
 ## RelOptCost getCost(RelNode rel, RelMetadataQuery mq)
 
