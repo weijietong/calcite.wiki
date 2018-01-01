@@ -1,4 +1,4 @@
-`RelOptRuleCall` 表示发生了一个rule匹配的行为，有3个子类分别是：
+`RelOptRuleCall` 表示发生了一个rule匹配的行为，有4个重要子类，3个和volcano planner有关系，分别是：
 
 * `VolcanoRuleCall` 
 
@@ -6,6 +6,8 @@
   继承自`VolcanoRuleCall`,表示一个被匹配发生了，但先不执行，推迟执行，这发生在注册`RelNode`到volcano planner时，触发的匹配，把这个匹配行为封装为一个`VolcanoRuleMatch`,注册到volocano planner的`RuleQueue`里，相当于是一个lazy模式
 * `VolcanoRuleMatch`
  继承自 `VolcanoRuleCall`，是对一个匹配的封装
+
+另外一个子类，`HepRuleCall`,则和`HepPlanner`有关系
 
 
 
