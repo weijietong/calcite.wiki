@@ -1,4 +1,10 @@
-`AbstractRelNode`定义了如下属性：
+约定规则
+
+* 如果relNode有多个inputs，比如join，则getInputs()返回的inputs列表，是从左到右的次序，这个约定，在RelOptRule里的operands列表的匹配顺序也是这样的
+
+---
+
+AbstractRelNode`定义了如下属性：
 
 *  `protected String digest;` 一个文本用于唯一的标识一个`RelNode`
 *  ` protected RelTraitSet traitSet;` 此`RelNode`归属的trait set.
