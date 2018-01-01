@@ -31,6 +31,12 @@
 
 # VolcanoRuleCall 子类
 
+## 重要属性
+
+* String digest
+ rule.toString 和rels的逐个toString构成，唯一标识一个匹配行为
+
+
 ##  void match(RelNode rel) 
 
 该方法是由volcanoPlanner的`classOperands`属性触发了operand对应的rule后，调用次match方法，来进一步验证该rel 是否满足此rule的其他约束条件，该方法进一步调用` private void matchRecurse(int solve) `实现对operands算子的递归匹配，在算子都匹配后，对于`RelOptRule`的如下方法按顺序调用，这些方法也是我们实现rule时，可以覆盖实现的方法
