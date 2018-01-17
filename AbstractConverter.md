@@ -1,0 +1,1 @@
+AbstractConverter 一个特殊的`RelNode`，它对应一个特殊`RelOptRule` :  `ExpandConversionRule`, 用于按`RelTrait`属性转换，该rule固化在`VolcanoPlanner`中
