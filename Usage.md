@@ -19,6 +19,7 @@ RelOptCluster cluster = RelOptCluster.create(planner, new DrillRexBuilder(typeFa
     //To avoid unexpected column errors set a value of top to false
     final RelRoot rel = sqlToRelConverter.convertQuery(validatedNode, false, false);
     return rel.withRel(sqlToRelConverter.flattenTypes(rel.rel, true));
+
 ## step4 Triger Volcano
 >
    RelNode input = xxx;
