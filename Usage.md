@@ -21,11 +21,7 @@ RelOptCluster cluster = RelOptCluster.create(planner, new DrillRexBuilder(typeFa
     return rel.withRel(sqlToRelConverter.flattenTypes(rel.rel, true));
 ## step4 Triger Volcano
 >
-    RelNode input = xxx;
+   RelNode input = xxx;
    final RelOptPlanner planner = input.getCluster().getPlanner();
-      final Program program = Programs.of(rules);
-      Preconditions.checkArgument(planner instanceof VolcanoPlanner,
-          "Cluster is expected to be constructed using VolcanoPlanner. Was actually of type %s.", planner.getClass()
-              .getName());
-      output = program.run(planner, input, toTraits,
-          ImmutableList.of(), ImmutableList.of());
+   final Program program = Programs.of(rules);
+   RelNode output = program.run(planner, input, toTraits,ImmutableList.of(), ImmutableList.of());
