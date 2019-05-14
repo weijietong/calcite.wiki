@@ -20,7 +20,8 @@ RelOptCluster cluster = RelOptCluster.create(planner, new DrillRexBuilder(typeFa
     final RelRoot rel = sqlToRelConverter.convertQuery(validatedNode, false, false);
     return rel.withRel(sqlToRelConverter.flattenTypes(rel.rel, true));
 
-## step4 Triger Volcano
+## step4 Trigger Volcano
+
 >
    RelNode input = xxx;
    final RelOptPlanner planner = input.getCluster().getPlanner();
